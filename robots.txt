@@ -2,7 +2,21 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-# Allow all search engines to crawl the website
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://psalmsdesign.co.kr/sitemap.xml
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+User-agent: Yeti
+Allow: /
+
 User-agent: Googlebot
 Allow: /
 
