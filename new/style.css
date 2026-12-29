@@ -30,8 +30,8 @@ body.at-home .lg img{opacity:0}
 .pn{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--c);color:var(--f);padding:clamp(20px,2.6vw,40px) var(--x) calc(58px + env(safe-area-inset-bottom));display:flex;flex-direction:column}.p0{flex-basis:calc(100% - 16px)}
 .ix{position:absolute;left:var(--x);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:20px}.ix button{padding:8px 0 2px;border-bottom:1px solid transparent}.ix .on{font-weight:700;border-color:currentColor}
 /* 브랜드: 메인 홈페이지처럼 브랜드 색 카드 + 아래 글 (색 시안과 상관없이 같은 색) */
-.br{flex:1;min-height:0;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px)}.br article{min-height:0;display:flex;flex-direction:column;text-align:center}
-.br img{flex:1;min-height:0;width:100%;object-fit:contain;background:var(--b);border-radius:18px;box-shadow:0 8px 26px #0000001f}
+.br{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:clamp(40px,8vw,130px)}.br article{display:flex;flex-direction:column;align-items:center;text-align:center}
+.br img{height:min(30cqh,220px);width:auto;aspect-ratio:3/2;padding:min(2cqh,16px);object-fit:contain;background:var(--b);border-radius:14px;box-shadow:0 8px 26px #0000001f}
 .br h3{font-size:var(--t2);font-weight:700;letter-spacing:-.02em;line-height:1.4;margin-top:16px;color:var(--b)}.br h3+p{color:var(--b);font-weight:700}.br p+p{color:#666}
 /* 작업 */
 .meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.meta button{border-bottom:1px solid;padding:4px 0 1px}
@@ -56,9 +56,9 @@ dialog::backdrop{background:#0009}dialog header{display:flex;justify-content:spa
 @media(max-width:899px){.tabs button:not(.on) span{display:none!important}}
 @media(min-width:900px){.tabs button{gap:5px;justify-content:flex-start;padding:0 7px}body.lang-en .tabs .en,body:not(.lang-en) .tabs .ko,.tabs .a{display:inline;overflow:hidden;text-overflow:ellipsis}.tabs .mk1{display:none}.tabs .on{flex:1 0 auto}
  .home h1 img{width:min(66vw,125cqh)}.mk{position:absolute;margin:0;right:var(--x);top:clamp(20px,2.6vw,40px);bottom:58px;width:44cqh}.mk .sy{height:62%;max-width:100%}.mk .kw{left:auto;right:-18px;bottom:-12px;width:173px}.hb{margin-top:auto;gap:14px}}
-@media(max-width:760px){.br{grid-template-columns:minmax(0,1fr)}.br{margin-top:14px;gap:16px}.br img{border-radius:16px}.br h3{font-size:18px;margin-top:9px}.cols{grid-template-columns:minmax(0,1fr);gap:7px;line-height:1.45}h5{line-height:1.45}.legal{margin-top:7px;line-height:1.45;font-size:12px}.mq{margin-block:12px}.mq img{height:56px;padding:9px}#grid>div{columns:1}}
+@media(max-width:760px){.br{flex-direction:column;justify-content:space-evenly}.br{gap:12px}.br img{height:min(22cqh,150px);padding:8px;border-radius:12px}.br h3{font-size:18px;margin-top:10px}.cols{grid-template-columns:minmax(0,1fr);gap:7px;line-height:1.45}h5{line-height:1.45}.legal{margin-top:7px;line-height:1.45;font-size:12px}.mq{margin-block:12px}.mq img{height:56px;padding:9px}#grid>div{columns:1}}
 /* 폰을 가로로 눕혔을 때: 자유 스크롤 */
-@media(max-height:480px){:root{--bar:44px}.cd{position:relative;height:auto;min-height:100cqh}.pn{min-height:100cqh}.st{height:260px;flex:none}.first{width:300px}.mk{height:200px;flex:none}.br article{min-height:200px}.end{padding-top:30px}}
+@media(max-height:480px){:root{--bar:44px}.cd{position:relative;height:auto;min-height:100cqh}.pn{min-height:100cqh}.st{height:260px;flex:none}.first{width:300px}.mk{height:200px;flex:none}.br{padding:20px 0}.br img{height:120px}.end{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){.art img,.tabs button{transition:none}}
 .cap{text-align:center;padding:12px 18px 0}.cap:empty{display:none}.rt{display:flex;gap:18px}.meta a{border-bottom:1px solid;padding:4px 0 1px}
 /* 색 시안 */
