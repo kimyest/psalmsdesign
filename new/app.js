@@ -75,14 +75,18 @@ const load=c=>c&&$$('img[data-src]',c).forEach(m=>{m.src=m.dataset.src;m.removeA
 const topOf=i=>flat.matches?cards[i].offsetTop:i*scr.clientHeight;
 function sync(){let i=0;if(flat.matches){cards.forEach((c,k)=>{if(c.offsetTop<=scr.scrollTop+80)i=k})}else i=Math.max(0,Math.min(cards.length-1,Math.round(scr.scrollTop/(scr.clientHeight||1))));
   if(!flat.matches){const n=Math.ceil(scr.scrollTop/(scr.clientHeight||1)-.12);if(cards[n]){load(cards[n]);cards[n].classList.remove("wait")}}
+  /* 첫 카드가 완전히 가려지면 소개를 처음 장으로 되돌립니다 */
+  if(scr.scrollTop>=scr.clientHeight*.97&&hz.scrollLeft>0)hz.scrollTo({left:0,behavior:'instant'});
   if(i===now)return;now=i;[i,i+1,i-1,i+2,i-2].forEach(k=>load(cards[k]));cards[i].classList.remove('wait');
   strips.forEach((s,k)=>s&&s.run(k===i&&!view.open));[...tabs.children].forEach((t,k)=>{t.classList.toggle('on',k===i);k===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});panel()}
 let rq;scr.addEventListener('scroll',()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(sync)},{passive:true});
 function go(id,smooth){const i=typeof id==='number'?id:cards.findIndex(c=>c.dataset.id===id);if(i<0||i>=cards.length)return;load(cards[i]);const far=Math.abs(i-now)>1;scr.scrollTo({top:topOf(i),behavior:smooth&&!calm&&!far?'smooth':'instant'})}
 let h0=scr.clientHeight;addEventListener('resize',()=>{if(scr.clientHeight!==h0){h0=scr.clientHeight;if(!flat.matches&&now>=0)scr.scrollTo({top:topOf(now),behavior:'instant'})}hz.scrollTo({left:px(pn),behavior:'instant'})});
-/* 세로는 폰에서 한 장씩(style.css의 .snap), PC에서 자유롭게. 작품 위에서 옆으로 밀면 작품 띠가 움직입니다 */
-scr.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;const s=strips[now];if(s){e.preventDefault();s.push(-e.deltaX)}},{passive:false});
-addEventListener('keydown',e=>{if(grid.open||view.open||flat.matches)return;const k={PageDown:1,PageUp:-1}[e.key];if(k){e.preventDefault();go(now+k,true)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();scr.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:calm?'auto':'smooth'})}else if(now===0&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();page(pn+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:cards.length-1)}});
+/* 마우스 휠·키보드도 한 번에 한 장 (폰은 style.css의 .snap). 계속 굴리면 계속 넘어갑니다 */
+let lock=0,quiet=0,ld=0,tgt=0;const step=d=>{const t=performance.now();if(t>lock)tgt=now;tgt=Math.max(0,Math.min(cards.length-1,tgt+d));lock=t+420;load(cards[tgt]);load(cards[tgt+d]);scr.scrollTo({top:topOf(tgt),behavior:calm?'instant':'smooth'})};
+scr.addEventListener('wheel',e=>{if(e.ctrlKey||flat.matches)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){const s=strips[now];if(s){e.preventDefault();s.push(-e.deltaX)}return}
+  e.preventDefault();const t=performance.now(),d=Math.abs(e.deltaY),fresh=t-quiet>120||d>ld*1.5+6||d>=90;quiet=t;ld=d;if(d<4||t<lock||!fresh)return;step(e.deltaY>0?1:-1)},{passive:false});
+addEventListener('keydown',e=>{if(grid.open||view.open||flat.matches)return;const k={PageDown:1,PageUp:-1,ArrowDown:1,ArrowUp:-1}[e.key];if(k){e.preventDefault();step(k)}else if(now===0&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();page(pn+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:cards.length-1)}});
 
 function lang(en){document.body.classList.toggle('lang-en',en);document.documentElement.lang=en?'en':'ko';$('[data-lang]').textContent=en?'KO':'EN';try{localStorage.setItem('siteLang',en?'en':'ko')}catch(e){}}
 /* 크게 보기 */
