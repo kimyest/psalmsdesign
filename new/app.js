@@ -18,16 +18,18 @@ const raw=(it,im)=>{const f=typeof im==='string'?im:(im&&(im.image||im.src))||''
 const short=s=>s.replace(/\s+Design$/i,'');
 const path=f=>!f||/^(https?:)?\//.test(f)?f:'../'+f;
 const base=it=>{const f=FRONT[it.key];return[f?f.c:EXTRA[items.indexOf(it)%EXTRA.length],f&&f.dark?'#fff':'#111']};
-/* 색 시안: 1 작품 색 · 2 흰색(기본) · 3 종이색 · 4 연한 색.  /new/?color=3 처럼 바로 열 수 있습니다 */
-let theme=2;{const q=+new URLSearchParams(location.search).get('color');let s=0;try{s=+localStorage.getItem('newColor')}catch(e){}theme=q>=1&&q<=4?q:s>=1&&s<=4?s:2}
+/* 색 시안: 1 작품 색 · 2 흰색(기본) · 3 종이색 · 4 연한 색 · 5 네 가지 색(포인트) · 6 네 가지 색(면).  /new/?color=3 처럼 바로 열 수 있습니다 */
+let theme=2;{const q=+new URLSearchParams(location.search).get('color');let s=0;try{s=+localStorage.getItem('newColor')}catch(e){}theme=q>=1&&q<=6?q:s>=1&&s<=6?s:2}
 const pale=c=>(c=c.length===4?c.replace(/[^#]/g,'$&$&'):c,'#')+[1,3,5].map(k=>Math.round(255-(255-parseInt(c.slice(k,k+2),16))*.2).toString(16).padStart(2,'0')).join('');
-const tone=(c,f,alt)=>theme===1?[c,f]:theme===2?[alt?'#f3f3f1':'#ffffff','#111']:theme===3?[alt?'#ebe6da':'#f6f3ec','#111']:[pale(c),'#111'];
+const tone=(c,f,alt)=>theme>4?['#ffffff','#111']:theme===1?[c,f]:theme===2?[alt?'#f3f3f1':'#ffffff','#111']:theme===3?[alt?'#ebe6da':'#f6f3ec','#111']:[pale(c),'#111'];
 const color=it=>tone(...base(it),theme===3&&items.indexOf(it)%2===1);
-function paint(){document.body.className=document.body.className.replace(/\bcolor\d\b|\blight\b/g,'').trim();document.body.classList.add('color'+theme);if(theme>1)document.body.classList.add('light');
-  const put=(e,alt)=>{const[c,f]=tone(e.dataset.c,e.dataset.f,alt);e.style.setProperty('--c',c);e.style.setProperty('--f',f)};
+/* 6번: 바탕을 회사 색으로 채우는 두 곳 (Vision 빨강, Contact 청록) */
+const FILL=new Map([[$$('.pn')[1],['#f63440','#fff']],[$('.cd.last'),['#00959e','#fff']]]);
+function paint(){document.body.className=document.body.className.replace(/\bcolor\d\b|\blight\b|\bduo\b/g,'').trim();document.body.classList.add('color'+theme);if(theme>1)document.body.classList.add('light');if(theme>4)document.body.classList.add('duo');
+  const put=(e,alt)=>{const[c,f]=theme===6&&FILL.get(e)||tone(e.dataset.c,e.dataset.f,alt);e.style.setProperty('--c',c);e.style.setProperty('--f',f)};
   cards.forEach((c,i)=>{const w=/^w(\d+)/.exec(c.dataset.id);put(c,w?theme===3&&w[1]%2===1:i>0);const t=tabs.children[i];if(t){t.style.setProperty('--c',c.style.getPropertyValue('--c'));t.style.setProperty('--f',c.style.getPropertyValue('--f'))}});
   pns.forEach((p,i)=>put(p,i%2===1));$$('[data-color]').forEach(b=>{b.classList.toggle('on',+b.dataset.color===theme);b.setAttribute('aria-pressed',+b.dataset.color===theme)});
-  document.querySelector('meta[name=theme-color]').content=['','#d9d4c8','#f0f0ee','#e2dccf','#f1f1ef'][theme];panel()}
+  document.querySelector('meta[name=theme-color]').content=['','#d9d4c8','#f0f0ee','#e2dccf','#f1f1ef','#ffffff','#ffffff'][theme];panel()}
 
 /* 옆으로 흐르는 띠 (작품·협력사 로고 공용): 저절로 천천히, 손·마우스로도 */
 function strip(box,row,speed,wait){let x=0,v=0,hold=false,on=false,px,py,sx,pt,last=0,start=0,moved=false,cap=false;const auto=calm?0:-speed;
