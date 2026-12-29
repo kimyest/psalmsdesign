@@ -23,7 +23,7 @@ let theme=2;{const q=+new URLSearchParams(location.search).get('color');let s=0;
 const pale=c=>(c=c.length===4?c.replace(/[^#]/g,'$&$&'):c,'#')+[1,3,5].map(k=>Math.round(255-(255-parseInt(c.slice(k,k+2),16))*.2).toString(16).padStart(2,'0')).join('');
 const tone=(c,f,alt)=>theme===1?[c,f]:theme===2?[alt?'#f3f3f1':'#ffffff','#111']:theme===3?[alt?'#ebe6da':'#f6f3ec','#111']:[pale(c),'#111'];
 const color=it=>tone(...base(it),theme===3&&items.indexOf(it)%2===1);
-function paint(){document.body.className=document.body.className.replace(/\bt\d\b|\blight\b/g,'').trim();document.body.classList.add('t'+theme);if(theme>1)document.body.classList.add('light');
+function paint(){document.body.className=document.body.className.replace(/\bcolor\d\b|\blight\b/g,'').trim();document.body.classList.add('color'+theme);if(theme>1)document.body.classList.add('light');
   const put=(e,alt)=>{const[c,f]=tone(e.dataset.c,e.dataset.f,alt);e.style.setProperty('--c',c);e.style.setProperty('--f',f)};
   cards.forEach((c,i)=>{const w=/^w(\d+)/.exec(c.dataset.id);put(c,w?theme===3&&w[1]%2===1:i>0);const t=tabs.children[i];if(t){t.style.setProperty('--c',c.style.getPropertyValue('--c'));t.style.setProperty('--f',c.style.getPropertyValue('--f'))}});
   pns.forEach((p,i)=>put(p,i%2===1));$$('[data-color]').forEach(b=>{b.classList.toggle('on',+b.dataset.color===theme);b.setAttribute('aria-pressed',+b.dataset.color===theme)});

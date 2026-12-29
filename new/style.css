@@ -63,7 +63,7 @@ dialog::backdrop{background:#0009}dialog header{display:flex;justify-content:spa
 .top,.cd,.pn,.tabs button,.row{transition:background-color .4s,color .4s}
 .br .alt{display:none}.light .br .ps>img:not(.alt){display:none}.light .br .alt{display:block}.light .br article{background:#fff;color:#111}.light .br .alt,.light .br .kl img{max-width:min(62%,420px);margin:auto}
 .light .cd{box-shadow:0 -1px 0 #00000014}
-.t2 .top{background:#f0f0ee}.t2 .tabs button:not(.on){background:#e3e3e0;color:#666}.t3 .top{background:#e2dccf}.t3 .tabs button:not(.on){background:#d6cfbf;color:#5d5749}.t4 .top{background:#f1f1ef}.light .tabs button:not(.on){box-shadow:inset -1px 0 0 #ffffff99}
+.color2 .top{background:#f0f0ee}.color2 .tabs button:not(.on){background:#e3e3e0;color:#666}.color3 .top{background:#e2dccf}.color3 .tabs button:not(.on){background:#d6cfbf;color:#5d5749}.color4 .top{background:#f1f1ef}.light .tabs button:not(.on){box-shadow:inset -1px 0 0 #ffffff99}
 /* 종이색·연한 색: 사진의 흰 배경이 바탕색에 스며들게 합니다 (흰색은 그대로) */
-.t3 .row,.t4 .row{background:var(--c)}.t3 .s img.pic,.t4 .s img.pic{mix-blend-mode:multiply}.light .s img.pic{box-shadow:none}
+.color3 .row,.color4 .row{background:var(--c)}.color3 .s img.pic,.color4 .s img.pic{mix-blend-mode:multiply}.light .s img.pic{box-shadow:none}
 @media(max-width:420px){nav>div{gap:14px}nav .colors{gap:0;margin-left:8px}.colors button{min-width:23px}}
