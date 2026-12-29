@@ -11,7 +11,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 h2,.t1{font-size:var(--t1);font-weight:700;line-height:1.12;letter-spacing:-.03em}.t2{font-size:var(--t2);line-height:1.6;letter-spacing:-.015em}.t2 strong{font-weight:700}.t3,h5{font-size:var(--t3);line-height:1.6}
 /* 위쪽 메뉴와 색인 탭 */
 .top{position:fixed;inset:0 0 auto;z-index:20;background:#d9d4c8}
-nav{height:var(--bar);display:flex;justify-content:space-between;align-items:center;padding:0 var(--x)}nav .lg img{width:84px;transition:opacity .3s}nav>div{display:flex;gap:22px}nav>div>*{padding:10px 0}
+nav{height:var(--bar);display:flex;justify-content:space-between;align-items:center;padding:0 var(--x)}nav .lg img{width:84px;transition:opacity .3s}nav>div{display:flex;gap:22px}nav>div>*{padding:10px 0}nav .colors{gap:4px;margin:0 auto 0 clamp(14px,4vw,40px)}.colors button{min-width:26px;padding:10px 0 4px;text-align:center;opacity:.45;border-bottom:1px solid transparent}.colors .on{opacity:1;font-weight:700;border-color:currentColor}
 body.at-home .lg img{opacity:0}
 .tabs{display:flex;align-items:flex-end;height:var(--tab)}.tabs button{flex:1 1 0;min-width:0;height:26px;background:var(--c);color:var(--f);border-radius:7px 7px 0 0;padding:0 3px;font-size:12px;line-height:1;text-align:center;white-space:nowrap;overflow:hidden;transition:height .25s;display:flex;align-items:center;justify-content:center;gap:6px}
 .tabs .inv img{filter:brightness(0) invert(1)}.tabs span{display:none}.tabs i{font-style:normal}.tabs img{height:13px;width:auto}.tabs .on{flex:0 0 auto;height:var(--tab);padding:0 12px;font-weight:700}body.lang-en .tabs .on .en,body:not(.lang-en) .tabs .on .ko,.tabs .on .a{display:inline}
@@ -30,7 +30,7 @@ body.at-home .lg img{opacity:0}
 .pn{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--c);color:var(--f);padding:clamp(20px,2.6vw,40px) var(--x) calc(58px + env(safe-area-inset-bottom));display:flex;flex-direction:column}.p0{flex-basis:calc(100% - 16px)}
 .ix{position:absolute;left:var(--x);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:20px}.ix button{padding:8px 0 2px;border-bottom:1px solid transparent}.ix .on{font-weight:700;border-color:currentColor}
 /* 브랜드 */
-.br{flex:1;min-height:0;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.br article{color:#fff;padding:20px;min-height:0;display:flex;flex-direction:column;overflow:hidden}.br img{flex:1;min-height:0;width:100%;object-fit:contain}.br h3{font-size:var(--t2);font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.br{flex:1;min-height:0;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.br article{background:var(--b);color:#fff;padding:20px;min-height:0;display:flex;flex-direction:column;overflow:hidden}.br img{flex:1;min-height:0;width:100%;object-fit:contain}.br h3{font-size:var(--t2);font-weight:700;letter-spacing:-.02em;line-height:1.4}
 /* 작업 */
 .meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.meta button{border-bottom:1px solid;padding:4px 0 1px}
 .st{flex:1;min-height:0;margin:16px calc(-1*var(--x)) 0;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.st:active{cursor:grabbing}
@@ -58,3 +58,11 @@ dialog::backdrop{background:#0009}dialog header{display:flex;justify-content:spa
 /* 폰을 가로로 눕혔을 때: 자유 스크롤 */
 @media(max-height:480px){:root{--bar:44px}.cd{position:relative;height:auto;min-height:100cqh}.pn{min-height:100cqh}.st{height:260px;flex:none}.first{width:300px}.mk{height:200px;flex:none}.br article{min-height:200px}.end{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){.art img,.tabs button{transition:none}}
+/* 색 시안 */
+.top,.cd,.pn,.tabs button,.row{transition:background-color .4s,color .4s}
+.br .alt{display:none}.light .br .ps>img:not(.alt){display:none}.light .br .alt{display:block}.light .br article{background:#fff;color:#111}.light .br .alt,.light .br .kl img{max-width:min(62%,420px);margin:auto}
+.light .cd{box-shadow:0 -1px 0 #00000014}
+.t2 .top{background:#f0f0ee}.t2 .tabs button:not(.on){background:#e3e3e0;color:#666}.t3 .top{background:#e2dccf}.t3 .tabs button:not(.on){background:#d6cfbf;color:#5d5749}.t4 .top{background:#f1f1ef}.light .tabs button:not(.on){box-shadow:inset -1px 0 0 #ffffff99}
+/* 종이색·연한 색: 사진의 흰 배경이 바탕색에 스며들게 합니다 (흰색은 그대로) */
+.t3 .row,.t4 .row{background:var(--c)}.t3 .s img.pic,.t4 .s img.pic{mix-blend-mode:multiply}.light .s img.pic{box-shadow:none}
+@media(max-width:420px){nav>div{gap:14px}nav .colors{gap:0;margin-left:8px}.colors button{min-width:23px}}
