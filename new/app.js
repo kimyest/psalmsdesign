@@ -23,13 +23,16 @@ let theme=2;{const q=+new URLSearchParams(location.search).get('color');let s=0;
 const pale=c=>(c=c.length===4?c.replace(/[^#]/g,'$&$&'):c,'#')+[1,3,5].map(k=>Math.round(255-(255-parseInt(c.slice(k,k+2),16))*.2).toString(16).padStart(2,'0')).join('');
 const tone=(c,f,alt)=>theme>4?['#ffffff','#111']:theme===1?[c,f]:theme===2?[alt?'#f3f3f1':'#ffffff','#111']:theme===3?[alt?'#ebe6da':'#f6f3ec','#111']:[pale(c),'#111'];
 const color=it=>tone(...base(it),theme===3&&items.indexOf(it)%2===1);
-/* 6번: 바탕을 회사 색으로 채우는 두 곳 (Vision 빨강, Contact 청록) */
-const FILL=new Map([[$$('.pn')[1],['#f63440','#fff']],[$('.cd.last'),['#00959e','#fff']]]);
+/* 6번: 분야를 색의 음영으로 구분합니다. RED·TEAL·GRAY 100 → 80 → 60 (소개는 40까지). 100은 흰 글자, 그 아래는 검은 글자 */
+const RED='#f63440',TEAL='#00959e',GRAY='#6b6b6b';
+const TINT={'Artist Goods Design':[RED,1],'Artist Album Design':[RED,.8],'Artist Book Design':[RED,.6],'Poster Design':[TEAL,1],'Exhibition Design':[TEAL,.8],'Magazine Design':[TEAL,.6],'Textbook Design':[GRAY,1],'Manual Design':[GRAY,.8],'Report Design':[GRAY,.6]};
+const tint=([c,k])=>['#'+[1,3,5].map(n=>Math.round(255-(255-parseInt(c.slice(n,n+2),16))*k).toString(16).padStart(2,'0')).join(''),k===1?'#fff':'#111'];
+const fill=e=>{const n=pns.indexOf(e),w=/^w(\d+)/.exec(e.dataset.id||'');return n>=0?tint([RED,1-n*.2]):w?tint(TINT[items[w[1]].key]||[GRAY,.6]):e.dataset.id==='contact'?tint([TEAL,1]):null};
 function paint(){document.body.className=document.body.className.replace(/\bcolor\d\b|\blight\b|\bduo\b/g,'').trim();document.body.classList.add('color'+theme);if(theme>1)document.body.classList.add('light');if(theme>4)document.body.classList.add('duo');
-  const put=(e,alt)=>{const[c,f]=theme===6&&FILL.get(e)||tone(e.dataset.c,e.dataset.f,alt);e.style.setProperty('--c',c);e.style.setProperty('--f',f)};
+  const put=(e,alt)=>{const[c,f]=theme===6&&fill(e)||tone(e.dataset.c,e.dataset.f,alt);e.style.setProperty('--c',c);e.style.setProperty('--f',f)};
   cards.forEach((c,i)=>{const w=/^w(\d+)/.exec(c.dataset.id);put(c,w?theme===3&&w[1]%2===1:i>0);const t=tabs.children[i];if(t){t.style.setProperty('--c',c.style.getPropertyValue('--c'));t.style.setProperty('--f',c.style.getPropertyValue('--f'))}});
   pns.forEach((p,i)=>put(p,i%2===1));$$('[data-color]').forEach(b=>{b.classList.toggle('on',+b.dataset.color===theme);b.setAttribute('aria-pressed',+b.dataset.color===theme)});
-  document.querySelector('meta[name=theme-color]').content=['','#d9d4c8','#f0f0ee','#e2dccf','#f1f1ef','#ffffff','#ffffff'][theme];panel()}
+  document.querySelector('meta[name=theme-color]').content=['','#d9d4c8','#f0f0ee','#e2dccf','#f1f1ef','#ffffff','#f0f0ee'][theme];panel()}
 
 /* 옆으로 흐르는 띠 (작품·협력사 로고 공용): 저절로 천천히, 손·마우스로도 */
 function strip(box,row,speed,wait){let x=0,v=0,hold=false,on=false,px,py,sx,pt,last=0,start=0,moved=false,cap=false;const auto=calm?0:-speed;
@@ -57,7 +60,7 @@ function build(list){
   $('.cd.last').insertAdjacentHTML('beforebegin',html);
   cards=$$('.cd');$$('.snap').forEach(x=>x.remove());
   cards.forEach((c,i)=>{const a=document.createElement('i');a.className='snap';a.style.top=`calc(${i}*100cqh)`;stack.append(a)});
-  strips=cards.map(c=>{const b=$('.st',c);return b?strip(b,b.firstElementChild,26,1500):c.dataset.id==='contact'?(logo=logo||strip($('.mq'),$('.mq>div'),32,600)):null});
+  strips=cards.map(c=>{const b=$('.st',c);return b?strip(b,b.firstElementChild,44,1500):c.dataset.id==='contact'?(logo=logo||strip($('.mq'),$('.mq>div'),32,600)):null});
   tabs.innerHTML=cards.map((c,i)=>{const id=c.dataset.id,w=/^w(\d+)/.exec(id),m=NAMES[id];const nm=w?two(items[w[1]].ko,items[w[1]].en):`<span class="a">${m[0]}</span>`;
     const mark=w?`<i>${String(+w[1]+1).padStart(2,'0')}</i>`:id==='home'?'<img class="mk1" src="img/symbol.svg" alt="">':`<i class="mk1">${m[1]}</i>`;
     return `<button data-card="${id}" aria-label="${w?esc(items[w[1]].ko):m[0]}" style="--c:${c.style.getPropertyValue('--c')};--f:${c.style.getPropertyValue('--f')}">${mark}${nm}</button>`}).join('');

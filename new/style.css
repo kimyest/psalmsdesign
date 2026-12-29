@@ -72,10 +72,13 @@ dialog::backdrop{background:#0009}dialog header{display:flex;justify-content:spa
 /* 종이색·연한 색: 사진의 흰 배경이 바탕색에 스며들게 합니다 (흰색은 그대로) */
 .color3 .row,.color4 .row{background:var(--c)}.color3 .s img.pic,.color4 .s img.pic{mix-blend-mode:multiply}.light .s img.pic{box-shadow:none}
 /* 5·6번: 샴 빨강 · 클랑 청록 · 검정 · 하양 네 가지만 */
-.duo{--red:#f63440;--teal:#00959e;background:#fff}.duo .top{background:#fff}.duo.light .cd{box-shadow:0 -1px 0 #111}.duo .colors button,.duo .legal a{opacity:1}
-.duo .tabs{border-bottom:1px solid #111}.duo.light .tabs button{background:#fff;color:#111;border-radius:0;box-shadow:inset 1px 0 0 #111,inset 0 1px 0 #111}.duo.light .tabs button:first-child{box-shadow:inset 0 1px 0 #111}.duo.light .tabs .on{background:var(--red);color:#fff;box-shadow:none}.duo .tabs .on img{filter:brightness(0) invert(1)}.duo .tabs button:not(.on) img{filter:none}
-.duo .pn+.pn{border-left:1px solid #111}.duo .pn strong{color:var(--red)}
-.duo .meta>span:first-child,.duo .rt button,.duo .rt a{color:var(--teal);font-weight:700}.duo .br p+p{color:#111}.duo .br img{box-shadow:none}
-.color5 h5{color:var(--red)}.duo .mq img{border:1px solid #111}
-.color6 .pn:nth-child(2) strong{color:#fff}.color6 .cd.last{font-weight:500}.color6 .ct>img{filter:brightness(0) invert(1)}.color6 .mq img{border:0}.color6.light .tabs button:last-child.on{background:var(--teal)}
+.duo{--red:#f63440;--teal:#00959e;background:#fff}.color5 .top{background:#fff}.color5.light .cd{box-shadow:0 -1px 0 #111}.duo .colors button,.duo .legal a{opacity:1}
+.color5 .tabs{border-bottom:1px solid #111}.color5.light .tabs button{background:#fff;color:#111;border-radius:0;box-shadow:inset 1px 0 0 #111,inset 0 1px 0 #111}.color5.light .tabs button:first-child{box-shadow:inset 0 1px 0 #111}.color5.light .tabs .on{background:var(--red);color:#fff;box-shadow:none}.color5 .tabs .on img{filter:brightness(0) invert(1)}.color5 .tabs button:not(.on) img{filter:none}
+.color5 .pn+.pn{border-left:1px solid #111}.color5 .pn strong{color:var(--red)}
+.color5 .meta>span:first-child,.color5 .rt button,.color5 .rt a{color:var(--teal);font-weight:700}.duo .br p+p{color:#111}.duo .br img{box-shadow:none}
+.color5 h5{color:var(--red)}.color5 .mq img{border:1px solid #111}
+/* 6번: 폴더 모양 탭 + 분야별 음영. 작품은 제목 부분만 색, 사진이 흐르는 곳은 흰색 */
+.color6 .top{background:#f0f0ee}.color6.light .tabs button:not(.on){background:var(--c);color:var(--f)}.color6 .tabs button:first-child:not(.inv) img{filter:brightness(0)}
+.color6 .home h1 img,.color6 .mk img,.color6 .ct>img{filter:brightness(0) invert(1)}.color6 .cd.last{font-weight:500}
+.color6 .work{padding-bottom:0}.color6 .work .st{background:#fff;padding:16px 0 max(clamp(20px,2.6vw,40px),env(safe-area-inset-bottom))}
 @media(max-width:420px){nav>div{gap:11px}nav .colors{gap:0;margin-left:6px}.colors button{min-width:20px}}@media(max-width:380px){nav .lg img{width:70px}nav>div{gap:9px}.colors button{min-width:18px}}
