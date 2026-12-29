@@ -58,6 +58,7 @@ dialog::backdrop{background:#0009}dialog header{display:flex;justify-content:spa
 /* 폰을 가로로 눕혔을 때: 자유 스크롤 */
 @media(max-height:480px){:root{--bar:44px}.cd{position:relative;height:auto;min-height:100cqh}.pn{min-height:100cqh}.st{height:260px;flex:none}.first{width:300px}.mk{height:200px;flex:none}.br article{min-height:200px}.end{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){.art img,.tabs button{transition:none}}
+.cap{text-align:center;padding:12px 18px 0}.cap:empty{display:none}.rt{display:flex;gap:18px}.meta a{border-bottom:1px solid;padding:4px 0 1px}
 /* 색 시안 */
 .top,.cd,.pn,.tabs button,.row{transition:background-color .4s,color .4s}
 .br .alt{display:none}.light .br .ps>img:not(.alt){display:none}.light .br .alt{display:block}.light .br article{background:#fff;color:#111}.light .br .alt,.light .br .kl img{max-width:min(62%,420px);margin:auto}

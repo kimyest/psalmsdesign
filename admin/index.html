@@ -1,13 +1,20 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
-  <title>Psalms Design — 콘텐츠 관리</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>샴디자인 사진 올리기</title>
+<link rel="icon" type="image/png" href="../images/psalms_logo.png">
+<link rel="apple-touch-icon" href="../images/psalms_logo.png">
+<link rel="stylesheet" href="admin.css?v=1">
 </head>
 <body>
-  <!-- Sveltia CMS (Decap 호환, 무료 오픈소스) -->
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
+<header><button id="back" hidden aria-label="뒤로">←</button><img src="../new/img/logo.png" alt="Psalms Design"><button id="out" hidden>로그아웃</button></header>
+<main id="app" aria-live="polite"></main>
+<div id="bar" role="status" hidden></div>
+<input id="pick" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<dialog id="ask"><p></p><div><button value="no">취소</button><button value="yes" class="main"></button></div></dialog>
+<script src="admin.js?v=1"></script>
 </body>
 </html>

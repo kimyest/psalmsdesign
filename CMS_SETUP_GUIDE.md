@@ -1,3 +1,23 @@
+# 사진 올리기 (새 관리 페이지)
+
+주소: **https://psalmsdesign.co.kr/admin/**
+
+## 처음 한 번만
+1. https://github.com/signup 에서 깃허브 계정을 만듭니다.
+2. 저장소 주인이 https://github.com/kimyest/psalmsdesign/settings/access 에서 그 아이디를 초대합니다.
+3. `/admin/`에서 **로그인** → **허용** → 화면에 나오는 **초대 수락**을 누릅니다.
+
+## 매번
+분야 고르기 → 사진 고르기 → 올리기. 1~2분 뒤 사이트에 나옵니다.
+순서 바꾸기, 지우기, 작품 정보 쓰기는 "순서 바꾸기 · 지우기" 안에 있습니다.
+
+- 사진은 `images/Portfolio/uploads/`에, 목록은 `portfolio.json`에, 작품 정보는 `portfolio-info.json`에 저장됩니다.
+- 지운 사진은 목록에서만 빠지고 파일은 남아 있어서 되살릴 수 있습니다.
+- 초대받은 사람은 저장소 전체를 고칠 수 있으니 믿을 수 있는 사람만 초대하세요.
+- 예전 관리 화면은 `/admin/cms/`에 있습니다. 아래는 그 화면과 로그인 연결의 설정 기록입니다.
+
+---
+
 # 포트폴리오 관리자(CMS) 설정 가이드
 
 코드 없이 웹 화면에서 포트폴리오를 추가·수정·이미지 업로드할 수 있는 **Sveltia CMS**(무료·오픈소스)를 붙여 두었습니다.
@@ -28,7 +48,7 @@ Cloudflare Worker나 OAuth 앱 없이, GitHub 토큰 하나만 만들면 됩니�
 
 > 토큰은 본인 브라우저에만 저장됩니다. 만료되면 같은 방법으로 새로 발급해 다시 붙여넣으면 됩니다.
 
-이 방법은 `admin/config.yml`을 **그대로 두면 됩니다**(추가 설정 없음).
+이 방법은 `admin/cms/config.yml`을 **그대로 두면 됩니다**(추가 설정 없음).
 
 ---
 
@@ -58,7 +78,7 @@ Cloudflare Worker나 OAuth 앱 없이, GitHub 토큰 하나만 만들면 됩니�
 3. 저장·배포
 
 ### 4) config 수정
-`admin/config.yml`에서 아래 줄의 주석(`#`)을 풀고 Worker 주소를 넣으세요:
+`admin/cms/config.yml`에서 아래 줄의 주석(`#`)을 풀고 Worker 주소를 넣으세요:
 ```yaml
   base_url: https://sveltia-cms-auth.<서브도메인>.workers.dev
 ```
