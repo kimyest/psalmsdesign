@@ -16,9 +16,8 @@ body.at-home .lg img{opacity:0}
 .tabs{display:flex;align-items:flex-end;height:var(--tab)}.tabs button{flex:1 1 0;min-width:0;height:26px;background:var(--c);color:var(--f);border-radius:7px 7px 0 0;padding:0 3px;font-size:12px;line-height:1;text-align:center;white-space:nowrap;overflow:hidden;transition:height .25s;display:flex;align-items:center;justify-content:center;gap:6px}
 .tabs span{display:none}.tabs i{font-style:normal}.tabs img{height:13px;width:auto}.tabs .on{flex:0 0 auto;height:var(--tab);padding:0 12px;font-weight:700}body.lang-en .tabs .on .en,body:not(.lang-en) .tabs .on .ko,.tabs .on .a{display:inline}
 /* 카드: 안쪽 스크롤이라 주소창 크기가 변해도 흔들리지 않습니다 */
-#scr{position:fixed;inset:calc(var(--bar) + var(--tab)) 0 0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;scroll-snap-type:y mandatory;container-type:size;scrollbar-width:none;-webkit-overflow-scrolling:touch}#scr::-webkit-scrollbar{display:none}
-.stack{position:relative}.snap{position:absolute;left:0;width:1px;height:100cqh;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
-.cd{position:sticky;top:0;height:100cqh;background:var(--c);color:var(--f);padding:clamp(20px,2.6vw,40px) var(--x) max(clamp(20px,2.6vw,40px),env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+#scr{position:fixed;inset:calc(var(--bar) + var(--tab)) 0 0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;container-type:size;scrollbar-width:none;-webkit-overflow-scrolling:touch}#scr::-webkit-scrollbar{display:none}
+.stack{position:relative}.cd{position:sticky;top:0;height:100cqh;background:var(--c);color:var(--f);padding:clamp(20px,2.6vw,40px) var(--x) max(clamp(20px,2.6vw,40px),env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
 .end{margin-top:auto;max-width:27em}
 /* 첫 화면 */
 .home h1 img{width:100%}.mk{flex:1;min-height:0;position:relative;margin:18px 0}.mk .sy{position:absolute;right:0;top:0;height:100%;width:auto;max-width:62%;object-fit:contain;object-position:right center}.mk .kw{position:absolute;left:-13px;bottom:-11px;width:160px}
@@ -50,5 +49,5 @@ dialog::backdrop{background:#0009}dialog header{display:flex;justify-content:spa
  .home h1 img{width:min(66vw,125cqh)}.mk{position:absolute;margin:0;right:var(--x);top:clamp(20px,2.6vw,40px);bottom:clamp(20px,2.6vw,40px);width:44cqh}.mk .sy{height:62%;max-width:100%}.mk .kw{left:auto;right:-18px;bottom:-12px;width:173px}.hb{margin-top:auto;gap:14px}}
 @media(max-width:760px){.br{grid-template-columns:minmax(0,1fr)}.br article{padding:14px 16px}.br h3{font-size:18px}.cols{grid-template-columns:minmax(0,1fr);gap:7px;line-height:1.45}h5{line-height:1.45}.legal{margin-top:7px;line-height:1.45;font-size:12px}.mq{margin-block:12px}.mq img{height:56px;padding:9px}#grid>div{columns:1}}
 /* 폰을 가로로 눕혔을 때: 자유 스크롤 */
-@media(max-height:480px){:root{--bar:44px}#scr{scroll-snap-type:none}.cd{position:relative;height:auto;min-height:100cqh}.st{height:260px;flex:none}.first{width:300px}.mk{height:200px;flex:none}.br article{min-height:200px}.end{padding-top:30px}}
+@media(max-height:480px){:root{--bar:44px}.cd{position:relative;height:auto;min-height:100cqh}.st{height:260px;flex:none}.first{width:300px}.mk{height:200px;flex:none}.br article{min-height:200px}.end{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){.art img,.tabs button{transition:none}}

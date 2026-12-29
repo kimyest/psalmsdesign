@@ -41,8 +41,7 @@ function build(list){
     const n=it.imgs.length<5?3:2;
     return `<section class="cd work wait" data-id="w${i}" style="--c:${c};--f:${t}"><div class="meta"><span>${String(i+1).padStart(2,'0')}</span><button data-open="${i}">${two('전체','All')} ${it.imgs.length}</button></div><h2>${two(it.ko,it.en)}</h2><div class="st"><div class="row" data-n="${n}">${set.repeat(n)}</div></div></section>`}).join('');
   $('[data-id="vision"]').insertAdjacentHTML('beforebegin',html);
-  cards=$$('.cd');$$('.snap').forEach(x=>x.remove());
-  cards.forEach((c,i)=>{const a=document.createElement('i');a.className='snap';a.style.top=`calc(${i}*100cqh)`;stack.append(a)});
+  cards=$$('.cd');
   strips=cards.map(c=>{const b=$('.st',c);return b?strip(b,b.firstElementChild,26,1500):c.dataset.id==='contact'?(logo=logo||strip($('.mq'),$('.mq>div'),32,600)):null});
   tabs.innerHTML=cards.map((c,i)=>{const id=c.dataset.id,w=/^w(\d+)/.exec(id),m=NAMES[id];const nm=w?two(items[w[1]].ko,items[w[1]].en):`<span class="a">${m[0]}</span>`;
     const mark=w?`<i>${String(+w[1]+1).padStart(2,'0')}</i>`:id==='home'?'<img class="mk1" src="img/symbol.svg" alt="">':`<i class="mk1">${m[1]}</i>`;
@@ -54,15 +53,15 @@ let logo=null;
 const load=c=>c&&$$('img[data-src]',c).forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')});
 const topOf=i=>flat.matches?cards[i].offsetTop:i*scr.clientHeight;
 function sync(){let i=0;if(flat.matches){cards.forEach((c,k)=>{if(c.offsetTop<=scr.scrollTop+80)i=k})}else i=Math.max(0,Math.min(cards.length-1,Math.round(scr.scrollTop/(scr.clientHeight||1))));
-  if(i===now)return;now=i;[i,i+1,i-1].forEach(k=>load(cards[k]));cards[i].classList.remove('wait');
+  if(!flat.matches){const n=Math.ceil(scr.scrollTop/(scr.clientHeight||1)-.12);if(cards[n]){load(cards[n]);cards[n].classList.remove("wait")}}
+  if(i===now)return;now=i;[i,i+1,i-1,i+2,i-2].forEach(k=>load(cards[k]));cards[i].classList.remove('wait');
   strips.forEach((s,k)=>s&&s.run(k===i&&!view.open));[...tabs.children].forEach((t,k)=>{t.classList.toggle('on',k===i);k===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});document.body.classList.toggle('at-home',i===0)}
 let rq;scr.addEventListener('scroll',()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(sync)},{passive:true});
 function go(id,smooth){const i=typeof id==='number'?id:cards.findIndex(c=>c.dataset.id===id);if(i<0||i>=cards.length)return;load(cards[i]);const far=Math.abs(i-now)>1;scr.scrollTo({top:topOf(i),behavior:smooth&&!calm&&!far?'smooth':'instant'})}
 let h0=scr.clientHeight;addEventListener('resize',()=>{if(scr.clientHeight!==h0){h0=scr.clientHeight;if(!flat.matches&&now>=0)scr.scrollTo({top:topOf(now),behavior:'instant'})}});
-/* 마우스 휠·키보드도 한 번에 한 장 */
-let lock=0,quiet=0,ld=0;scr.addEventListener('wheel',e=>{if(flat.matches||e.ctrlKey)return;e.preventDefault();const s=strips[now];if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){if(s)s.push(-e.deltaX);return}
-  const t=performance.now(),d=Math.abs(e.deltaY),fresh=t-quiet>140||d>ld*1.6+8;quiet=t;ld=d;if(d<4||t<lock||!fresh)return;lock=t+650;go(now+(e.deltaY>0?1:-1),true)},{passive:false});
-addEventListener('keydown',e=>{if(grid.open||view.open||flat.matches)return;const k={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];if(k){e.preventDefault();go(now+k,true)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:cards.length-1)}});
+/* 세로는 자유롭게 스크롤, 작품 위에서 옆으로 밀면 작품 띠가 움직입니다 */
+scr.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;const s=strips[now];if(s){e.preventDefault();s.push(-e.deltaX)}},{passive:false});
+addEventListener('keydown',e=>{if(grid.open||view.open||flat.matches)return;const k={PageDown:1,PageUp:-1}[e.key];if(k){e.preventDefault();go(now+k,true)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();scr.scrollBy({top:e.key==='ArrowDown'?120:-120,behavior:calm?'auto':'smooth'})}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:cards.length-1)}});
 
 function lang(en){document.body.classList.toggle('lang-en',en);document.documentElement.lang=en?'en':'ko';$('[data-lang]').textContent=en?'KO':'EN';try{localStorage.setItem('siteLang',en?'en':'ko')}catch(e){}}
 /* 크게 보기 */
